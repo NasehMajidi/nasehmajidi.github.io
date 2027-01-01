@@ -23,7 +23,7 @@
 
     const href = escapeHtml(projectHref(p.folder));
     const repoBadge = p.codeUrl
-      ? `<a href="${escapeHtml(p.codeUrl)}" target="_blank" rel="noopener noreferrer" class="repo-chip" title="Open source repository">Repo &nearr;</a>`
+      ? `<a href="${escapeHtml(p.codeUrl)}" target="_blank" rel="noopener noreferrer" class="repo-chip" title="Open source repository">Code Repo &nearr;</a>`
       : "";
 
     return `

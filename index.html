@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Naseh Majidi</title>
-  <meta name="description" content="Naseh Majidi — Ph.D. Researcher in Electrical & Electronic Engineering at the University of Melbourne.">
+  <title>Naseh Majidi | Academic Portfolio</title>
+  <meta name="description" content="Naseh Majidi — Ph.D. Researcher in Electrical & Electronic Engineering at the University of Melbourne. McKay Group, Computational Immunology, AI, & Signal Processing.">
   <meta name="author" content="Naseh Majidi">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -12,7 +12,9 @@
   <header class="site-header" id="top">
     <div class="container nav-inner">
       <a href="#about" class="brand brand-row">
-        <span class="brand-badge">UoM</span>
+        <span class="brand-logo-wrap">
+          <img src="assets/Unimelb_logo.png" alt="The University of Melbourne" class="brand-logo" width="32" height="32">
+        </span>
         <div class="brand-text">
           <span class="brand-name">NASEH MAJIDI</span>
           <span class="brand-sub">PhD Researcher &bull; University of Melbourne</span>
@@ -28,8 +30,7 @@
         <a href="#experience">Experience</a>
         <a href="#education">Education</a>
         <a href="#publications">Publications</a>
-        <a href="#projects">Projects</a>
-        <a href="projects.html">All Projects</a>
+        <a href="projects.html">Projects</a>
         <a href="#skills">Skills</a>
         <a href="#contact">Contact</a>
         <a href="assets/cv.pdf" class="nav-cv" download>CV</a>
@@ -40,9 +41,10 @@
   <main>
     <!-- Hero / About -->
     <section class="hero" id="about">
-      <div class="container">
+      <div class="hero-bg-overlay"></div>
+      <div class="container hero-container">
         <div class="hero-grid">
-          <div>
+          <div class="hero-copy">
             <h1>Naseh Majidi</h1>
 
             <div class="role-line">
@@ -54,32 +56,34 @@
 
             <div class="pill-row">
               <span class="pill">Computational Immunology &amp; AI</span>
-              <span class="pill">Structural Biology &amp; AlphaFold3</span>
+              <span class="pill">Structural Bioinformatics</span>
               <span class="pill">Deep Reinforcement Learning</span>
-              <span class="pill">Signal Processing &amp; Estimation</span>
-              <span class="pill">Statistical &amp; Causal Modeling</span>
+              <span class="pill">Signal Processing &amp; Machine Learning</span>
             </div>
 
             <div class="bio-stack">
               <p class="bio bio-lead">
-                Ph.D. researcher in the McKay Group at the University of Melbourne working at the intersection of AI, computational biology, and signal processing—studying HCV E2-reactive B-cell receptor repertoires and AI-driven antibody–antigen structure prediction.
+                I am a Ph.D. researcher in the <strong>McKay Group at the University of Melbourne</strong>, working at the intersection of artificial intelligence, computational biology, and structural bioinformatics. My research focuses on developing computational approaches to characterise HCV E2-reactive B-cell receptor (BCR) repertoires, combining sequence analysis, structural modelling, and machine learning.
               </p>
               <p class="bio">
-                Previously a Data Scientist at Arya Sarmaye Algo System developing quantitative and continuous-action reinforcement learning trading systems, with M.S. and B.S. training in Electrical Engineering focused on optimization, compression, and communications.
+                Previously, I worked as a <strong>Senior Financial Data Scientist</strong>, developing quantitative trading systems using deep reinforcement learning. I hold M.Eng. and B.Eng. degrees in Electrical Engineering, with a background in communication systems, optimisation, and statistical modelling.
               </p>
             </div>
 
             <div class="actions">
               <a href="#projects" class="btn btn-primary">Selected Projects</a>
-              <a href="projects.html" class="btn btn-secondary">All Projects &rarr;</a>
+              <a href="projects.html" class="btn btn-secondary">Explore All Projects &rarr;</a>
               <a href="assets/cv.pdf" class="btn btn-secondary" download>Download CV</a>
             </div>
 
             <div class="links-row">
-              <a href="mailto:naseh.majidi@student.unimelb.edu.au">naseh.majidi@student.unimelb.edu.au</a>
-              <a href="https://scholar.google.com/citations?user=237AOdkAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
-              <a href="https://orcid.org/my-orcid?orcid=0000-0002-2818-7810" target="_blank" rel="noopener noreferrer">ORCID</a>
-              <a href="https://github.com/NasehMajidi" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a href="mailto:naseh.majidi@student.unimelb.edu.au" class="link-item">naseh.majidi@student.unimelb.edu.au</a>
+              <span class="dot-sep">&bull;</span>
+              <a href="https://scholar.google.com/citations?user=237AOdkAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" class="link-item">Google Scholar</a>
+              <span class="dot-sep">&bull;</span>
+              <a href="https://orcid.org/my-orcid?orcid=0000-0002-2818-7810" target="_blank" rel="noopener noreferrer" class="link-item">ORCID</a>
+              <span class="dot-sep">&bull;</span>
+              <a href="https://github.com/NasehMajidi" target="_blank" rel="noopener noreferrer" class="link-item">GitHub</a>
             </div>
           </div>
 
@@ -97,11 +101,11 @@
         <div class="stack">
           <article class="card">
             <div class="card-top">
-              <h3>Data Scientist</h3>
+              <h3>Senior Financial Data Scientist</h3>
               <span class="meta">Jun 2022 – Sep 2025</span>
             </div>
             <p class="org">Arya Sarmaye Algo System</p>
-            <p class="muted">Developed algorithmic trading models, quantitative pipelines, and deep reinforcement learning strategies in Python.</p>
+            <p class="muted">Developed quantitative algorithmic trading strategies, real-time data pipelines, and deep reinforcement learning models in Python.</p>
           </article>
           <article class="card">
             <div class="card-top">
@@ -109,7 +113,7 @@
               <span class="meta">2020 – 2022</span>
             </div>
             <p class="org">Sharif University of Technology</p>
-            <p class="muted">Assisted with electrical engineering coursework and problem sessions.</p>
+            <p class="muted">Assisted with electrical engineering coursework, tutorials, and laboratory sessions.</p>
           </article>
         </div>
       </div>
@@ -177,7 +181,9 @@
               <span class="meta">2026</span>
             </div>
             <p class="org">Australasian Virology Society (AVS) 2026 Conference</p>
-            <p class="muted">N. Majidi et al.</p>
+            <p class="muted authors">
+              N. Majidi¹, A. Underwood²³, H. Ye¹, M. Walker²³, R. Bull²³, M. McKay¹⁴⁵, A. Abdul Quadeer¹⁴
+            </p>
           </article>
         </div>
       </div>
@@ -265,7 +271,7 @@
     <div class="container footer-inner">
       <span>&copy; <span id="year">2027</span> Naseh Majidi</span>
       <div class="links-row">
-        <a href="projects.html">All Projects</a>
+        <a href="projects.html">Projects</a>
         <a href="#top">Back to top</a>
       </div>
     </div>
