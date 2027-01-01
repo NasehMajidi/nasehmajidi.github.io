@@ -1,0 +1,67 @@
+{
+  "projects": [
+    {
+      "id": "Adaptive Huffman",
+      "title": "Adaptive Huffman Coding",
+      "category": "compression",
+      "course": "Data Compression",
+      "keywords": "Information Theory; Huffman Coding; Lossless Compression",
+      "folder": "projects/Adaptive Huffman/",
+      "description": "One-pass adaptive Huffman coding for dynamic symbol distributions without prior source probabilities."
+    },
+    {
+      "id": "Delta Modulation",
+      "title": "Improving the Performance of Delta and Sigma-Delta Modulation Based on Iterative Algorithms",
+      "category": "signal",
+      "course": "DSP II",
+      "keywords": "Iterative algorithms; Delta modulation; Sigma-delta modulation; Analog to digital converter",
+      "folder": "projects/Delta Modulation/",
+      "description": "Explores delta and sigma-delta modulation with iterative algorithms and Chebyshev acceleration."
+    },
+    {
+      "id": "EEG Noise Cancellation",
+      "title": "EEG Noise Cancellation",
+      "category": "signal",
+      "course": "Adaptive Filters",
+      "keywords": "Signal Processing; Denoising; Adaptive Filters; LMS Algorithms",
+      "folder": "projects/EEG Noise Cancellation/",
+      "description": "Removes electrical, ECG, and EOG noise from EEG recordings using adaptive filtering and simulations."
+    },
+    {
+      "id": "FM Receiver",
+      "title": "Designing an FM Receiver (FM Radio) Using RTL-SDR",
+      "category": "comms",
+      "course": "Principles of Communication Systems",
+      "keywords": "FM Receiver; SDR; Low-Pass Filter; Communication",
+      "folder": "projects/FM Receiver/",
+      "description": "Design and implementation of an FM receiver using RTL-SDR and low-pass filtering."
+    },
+    {
+      "id": "IMAT",
+      "title": "Sparse Signal Recovery with IMAT, IMATI, and OMP Algorithms",
+      "category": "signal",
+      "course": "DSP II",
+      "keywords": "IMAT; IMATI; OMP; Iterative method; Sparse Signal",
+      "folder": "projects/IMAT/",
+      "description": "Investigation of sparse signal reconstruction from compressive samples using IMAT, IMATI, and OMP."
+    },
+    {
+      "id": "Spectrum Estimation",
+      "title": "Spectrum Estimation",
+      "category": "signal",
+      "course": "Spectrum Estimation",
+      "keywords": "FFT; Spectrum Estimation; Signal Processing; ARMA",
+      "folder": "projects/Spectrum Estimation/",
+      "description": "FFT-based and ARMA spectrum estimation experiments."
+    },
+    {
+      "id": "Vector Qunatization",
+      "title": "Vector Quantization",
+      "category": "compression",
+      "course": "Data Compression",
+      "keywords": "Vector Quantization; Scalar Quantization; Lossy Compression; Linde-Buzo-Gray",
+      "folder": "projects/Vector Qunatization/",
+      "description": "Lossy compression comparison using vector and scalar quantization."
+    }
+  ]
+}
