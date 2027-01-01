@@ -705,3 +705,75 @@ code {
 .uni-iut {
   background: #2b4c7e;
 }
+
+svg.icon {
+  width: 16px !important;
+  height: 16px !important;
+  max-width: 16px;
+  max-height: 16px;
+  flex: 0 0 16px;
+  display: inline-block;
+  vertical-align: -2px;
+}
+
+svg.section-icon {
+  width: 22px !important;
+  height: 22px !important;
+  max-width: 22px;
+  max-height: 22px;
+  color: var(--accent);
+  display: inline-block;
+  vertical-align: -4px;
+  margin-right: 0.35rem;
+}
+
+.eyebrow,
+.icon-link,
+.btn,
+.banner-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+}
+
+.bio-stack {
+  display: grid;
+  gap: 0.8rem;
+  margin-bottom: 1.45rem;
+  max-width: 68ch;
+}
+
+.bio-stack .bio {
+  margin-bottom: 0;
+  max-width: none;
+}
+
+.edu-card {
+  gap: 0.65rem;
+}
+
+.edu-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.uni-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  height: 32px;
+  padding: 0 0.55rem;
+  border-radius: 7px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #ffffff;
+  background: var(--navy);
+}
+
+.uni-unimelb { background: #094183; }
+.uni-sharif { background: #0f5c4c; }
+.uni-iut { background: #2b4c7e; }
