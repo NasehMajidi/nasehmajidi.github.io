@@ -217,10 +217,17 @@ code {
   border-radius: 999px;
 }
 
+.bio-stack {
+  display: grid;
+  gap: 0.8rem;
+  margin-bottom: 1.45rem;
+  max-width: 68ch;
+}
+
 .bio {
   color: var(--muted);
-  max-width: 62ch;
-  margin-bottom: 1.5rem;
+  max-width: none;
+  margin-bottom: 0;
 }
 
 .actions {
@@ -233,7 +240,7 @@ code {
 .btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.38rem;
   padding: 0.65rem 1.2rem;
   border-radius: 8px;
   font-size: 0.92rem;
@@ -280,6 +287,12 @@ code {
   justify-content: center;
 }
 
+.icon-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+}
+
 .hero-photo-wrap {
   text-align: center;
 }
@@ -293,6 +306,8 @@ code {
   border: 6px solid #ffffff;
   box-shadow: var(--shadow);
   background: var(--tag-bg);
+  font-size: 0;
+  color: transparent;
 }
 
 .photo-caption {
@@ -316,6 +331,9 @@ code {
 }
 
 .banner-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
   font-size: 0.76rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -332,6 +350,28 @@ code {
 .highlight-banner p {
   color: var(--muted);
   font-size: 0.95rem;
+}
+
+/* Icons & University Logos */
+.icon {
+  width: 16px;
+  height: 16px;
+  max-width: 16px;
+  max-height: 16px;
+  flex: 0 0 16px;
+  display: inline-block;
+  vertical-align: -2px;
+}
+
+.section-icon {
+  width: 22px;
+  height: 22px;
+  max-width: 22px;
+  max-height: 22px;
+  color: var(--accent);
+  display: inline-block;
+  vertical-align: -4px;
+  margin-right: 0.35rem;
 }
 
 /* Sections & Cards */
@@ -396,6 +436,27 @@ code {
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
+}
+
+.edu-card {
+  gap: 0.65rem;
+}
+
+.edu-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+img.uni-logo {
+  width: auto;
+  height: 36px;
+  max-width: 110px;
+  object-fit: contain;
+  border-radius: 6px;
+  background: #ffffff;
+  padding: 2px 4px;
 }
 
 .card-top {
@@ -560,7 +621,7 @@ code {
 }
 
 .contact-email {
-  display: inline-block;
+  display: inline-flex;
   color: #ffffff;
   font-weight: 700;
   font-size: 1.05rem;
@@ -593,7 +654,7 @@ code {
     text-align: center;
   }
 
-  .bio {
+  .bio-stack {
     margin-left: auto;
     margin-right: auto;
   }
@@ -627,153 +688,3 @@ code {
     display: flex;
   }
 }
-.icon {
-  width: 16px;
-  height: 16px;
-  flex: 0 0 auto;
-  vertical-align: -2px;
-}
-
-.section-icon {
-  width: 22px;
-  height: 22px;
-  color: var(--accent);
-  vertical-align: -4px;
-  margin-right: 0.35rem;
-}
-
-.eyebrow,
-.icon-link,
-.btn,
-.banner-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.38rem;
-}
-
-.bio-stack {
-  display: grid;
-  gap: 0.8rem;
-  margin-bottom: 1.45rem;
-  max-width: 68ch;
-}
-
-.bio-stack .bio {
-  margin-bottom: 0;
-  max-width: none;
-}
-
-.hero-photo {
-  font-size: 0;
-  color: transparent;
-}
-
-.edu-card {
-  gap: 0.65rem;
-}
-
-.edu-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.6rem;
-}
-
-.uni-logo {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 48px;
-  height: 32px;
-  padding: 0 0.55rem;
-  border-radius: 7px;
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  color: #ffffff;
-  background: var(--navy);
-}
-
-.uni-unimelb {
-  background: #094183;
-}
-
-.uni-sharif {
-  background: #0f5c4c;
-}
-
-.uni-iut {
-  background: #2b4c7e;
-}
-
-svg.icon {
-  width: 16px !important;
-  height: 16px !important;
-  max-width: 16px;
-  max-height: 16px;
-  flex: 0 0 16px;
-  display: inline-block;
-  vertical-align: -2px;
-}
-
-svg.section-icon {
-  width: 22px !important;
-  height: 22px !important;
-  max-width: 22px;
-  max-height: 22px;
-  color: var(--accent);
-  display: inline-block;
-  vertical-align: -4px;
-  margin-right: 0.35rem;
-}
-
-.eyebrow,
-.icon-link,
-.btn,
-.banner-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.38rem;
-}
-
-.bio-stack {
-  display: grid;
-  gap: 0.8rem;
-  margin-bottom: 1.45rem;
-  max-width: 68ch;
-}
-
-.bio-stack .bio {
-  margin-bottom: 0;
-  max-width: none;
-}
-
-.edu-card {
-  gap: 0.65rem;
-}
-
-.edu-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.6rem;
-}
-
-.uni-logo {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 48px;
-  height: 32px;
-  padding: 0 0.55rem;
-  border-radius: 7px;
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  color: #ffffff;
-  background: var(--navy);
-}
-
-.uni-unimelb { background: #094183; }
-.uni-sharif { background: #0f5c4c; }
-.uni-iut { background: #2b4c7e; }
