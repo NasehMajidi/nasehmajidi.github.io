@@ -1,8 +1,6 @@
 (function () {
   "use strict";
 
-  const FEATURED_IDS = ["EEG Noise Cancellation", "Stock Market Predictor", "Adaptive Huffman"];
-
   function escapeHtml(value) {
     return String(value ?? "")
       .replace(/&/g, "&amp;")
@@ -11,7 +9,7 @@
       .replace(/"/g, "&quot;");
   }
 
-  function renderCard(p) {
+  function renderProjectCard(p) {
     const keywords = String(p.keywords || "")
       .split(";")
       .map((k) => k.trim())
@@ -40,53 +38,83 @@
     `;
   }
 
-  async function initHomeProjects() {
+  async function initProjects() {
     const grid = document.getElementById("projectsGrid");
-    const filterBar = document.getElementById("projectFilters");
+    const filterBar = document.getElementById("filterBar");
     if (!grid) return;
 
-    const res = await fetch("projects/manifest.json", { cache: "no-store" });
-    const data = await res.json();
-    const allProjects = Array.isArray(data.projects) ? data.projects : [];
+    let featuredIds = [];
+    try {
+      const featRes = await fetch("projects/featured.json", { cache: "no-store" });
+      if (featRes.ok) {
+        const featData = await featRes.json();
+        featuredIds = Array.isArray(featData.featured) ? featData.featured : [];
+      }
+    } catch (err) {
+      console.warn("Could not load projects/featured.json:", err);
+    }
 
-    const featured = FEATURED_IDS
-      .map((id) => allProjects.find((p) => p.id === id))
-      .filter(Boolean);
+    let allProjects = [];
+    try {
+      const manRes = await fetch("projects/manifest.json", { cache: "no-store" });
+      if (manRes.ok) {
+        const manData = await manRes.json();
+        allProjects = Array.isArray(manData.projects) ? manData.projects : [];
+      }
+    } catch (err) {
+      console.warn("Could not load projects/manifest.json:", err);
+    }
 
-    let activeCategory = "all";
+    const featuredProjects = featuredIds.length
+      ? featuredIds
+          .map((id) =>
+            allProjects.find(
+              (p) => String(p.id).toLowerCase() === String(id).toLowerCase()
+            )
+          )
+          .filter(Boolean)
+      : allProjects.slice(0, 3);
 
-    function draw() {
-      const items =
-        activeCategory === "all"
-          ? featured
-          : featured.filter((p) => (p.category || "") === activeCategory);
-      grid.innerHTML = items.map(renderCard).join("");
+    let activeFilter = "all";
+
+    function render() {
+      const visible =
+        activeFilter === "all"
+          ? featuredProjects
+          : featuredProjects.filter((p) => (p.category || "") === activeFilter);
+
+      grid.innerHTML = visible.length
+        ? visible.map(renderProjectCard).join("")
+        : `<p class="muted">No featured projects in this category.</p>`;
     }
 
     if (filterBar) {
       filterBar.addEventListener("click", (e) => {
-        const btn = e.target.closest("[data-filter]");
+        const btn = e.target.closest(".filter-btn");
         if (!btn) return;
-        filterBar.querySelectorAll("[data-filter]").forEach((b) => b.classList.remove("active"));
+        filterBar.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
-        activeCategory = btn.dataset.filter || "all";
-        draw();
+        activeFilter = btn.dataset.filter || "all";
+        render();
       });
     }
 
-    draw();
+    render();
+  }
+
+  function initNav() {
+    const toggle = document.getElementById("navToggle");
+    const nav = document.getElementById("siteNav");
+    if (!toggle || !nav) return;
+    toggle.addEventListener("click", () => {
+      const open = nav.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", String(open));
+    });
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    initHomeProjects();
-    const toggle = document.getElementById("navToggle");
-    const nav = document.getElementById("siteNav");
-    if (toggle && nav) {
-      toggle.addEventListener("click", () => {
-        const open = nav.classList.toggle("open");
-        toggle.setAttribute("aria-expanded", String(open));
-      });
-    }
+    initNav();
+    initProjects();
     const yearEl = document.getElementById("year");
     if (yearEl) yearEl.textContent = String(new Date().getFullYear());
   });
