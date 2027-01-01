@@ -302,22 +302,12 @@ code {
   height: 230px;
   object-fit: cover;
   border-radius: 50%;
-  margin: 0 auto 0.9rem;
+  margin: 0 auto;
   border: 6px solid #ffffff;
   box-shadow: var(--shadow);
   background: var(--tag-bg);
   font-size: 0;
   color: transparent;
-}
-
-.photo-caption {
-  display: inline-block;
-  font-size: 0.84rem;
-  color: var(--muted);
-  background: #ffffff;
-  border: 1px solid var(--border);
-  padding: 0.3rem 0.85rem;
-  border-radius: 999px;
 }
 
 .highlight-banner {
@@ -646,6 +636,7 @@ img.uni-logo {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 0.75rem;
+  align-items: center;
 }
 
 @media (max-width: 860px) {
