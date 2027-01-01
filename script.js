@@ -21,32 +21,53 @@
       .filter(Boolean)
       .slice(0, 4);
 
+    const href = escapeHtml(projectHref(p.folder));
     const codeBadge = p.codeUrl
-      ? `<a href="${escapeHtml(p.codeUrl)}" target="_blank" rel="noopener noreferrer" class="badge code-badge">Code Repo &nearr;</a>`
+      ? `<a href="${escapeHtml(p.codeUrl)}" target="_blank" rel="noopener noreferrer" class="repo-chip" title="Open source repository">&lt;/&gt; Repo &nearr;</a>`
       : "";
 
     return `
-      <article class="card project-card">
-        <div>
-          <div class="card-top">
-            <span class="badge">${escapeHtml(p.course || "Project")}</span>
-            ${codeBadge}
-          </div>
-          <h3>${escapeHtml(p.title)}</h3>
-          <p class="muted">${escapeHtml(p.description || "")}</p>
-          <ul class="tags">
-            ${keywords.map((k) => `<li>${escapeHtml(k)}</li>`).join("")}
-          </ul>
+      <article class="card project-card card-clickable" data-href="${href}" tabindex="0" role="link" aria-label="${escapeHtml(p.title)}">
+        <div class="card-top">
+          <span class="badge">${escapeHtml(p.course || "Project")}</span>
+          ${codeBadge}
         </div>
-        <a href="${escapeHtml(projectHref(p.folder))}" class="card-link">Open Project Page &rarr;</a>
+        <h3><a href="${href}" class="card-title-link">${escapeHtml(p.title)}</a></h3>
+        <p class="muted">${escapeHtml(p.description || "")}</p>
+        <ul class="tags">
+          ${keywords.map((k) => `<li>${escapeHtml(k)}</li>`).join("")}
+        </ul>
       </article>
     `;
+  }
+
+  function bindCardNavigation(container) {
+    if (!container || container.dataset.navBound) return;
+    container.dataset.navBound = "1";
+
+    container.addEventListener("click", (e) => {
+      if (e.target.closest("a")) return;
+      const card = e.target.closest(".card-clickable[data-href]");
+      if (card) window.location.href = card.dataset.href;
+    });
+
+    container.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      if (e.target.closest("a")) return;
+      const card = e.target.closest(".card-clickable[data-href]");
+      if (card) {
+        e.preventDefault();
+        window.location.href = card.dataset.href;
+      }
+    });
   }
 
   async function initProjects() {
     const grid = document.getElementById("projectsGrid");
     const filterBar = document.getElementById("filterBar");
     if (!grid) return;
+
+    bindCardNavigation(grid);
 
     let featuredIds = [];
     try {

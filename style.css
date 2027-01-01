@@ -50,14 +50,6 @@ a:focus-visible {
   text-decoration: underline;
 }
 
-code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.9em;
-  background: var(--tag-bg);
-  padding: 0.12rem 0.35rem;
-  border-radius: 5px;
-}
-
 .container {
   width: min(92%, var(--max));
   margin: 0 auto;
@@ -83,7 +75,6 @@ code {
 
 .brand {
   display: flex;
-  flex-direction: column;
   color: #ffffff;
   text-decoration: none;
 }
@@ -91,6 +82,27 @@ code {
 .brand:hover {
   color: #ffffff;
   text-decoration: none;
+}
+
+.brand-row {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.brand-logo {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 4px;
+  flex-shrink: 0;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
 }
 
 .brand-name {
@@ -177,27 +189,36 @@ code {
   align-items: center;
 }
 
-.eyebrow {
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 0.45rem;
-}
-
 .hero h1 {
   font-size: clamp(2.1rem, 4vw, 3.1rem);
   line-height: 1.15;
   color: var(--navy);
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.65rem;
+}
+
+.role-line {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+}
+
+.role-logo {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 4px;
+  flex-shrink: 0;
 }
 
 .role {
-  font-size: 1.08rem;
+  font-size: 1.05rem;
   color: var(--navy-2);
   font-weight: 600;
-  margin-bottom: 1rem;
+  margin-bottom: 0;
 }
 
 .pill-row {
@@ -226,8 +247,13 @@ code {
 
 .bio {
   color: var(--muted);
-  max-width: none;
-  margin-bottom: 0;
+}
+
+.bio-lead {
+  font-size: 1.08rem;
+  line-height: 1.72;
+  color: var(--navy);
+  font-weight: 500;
 }
 
 .actions {
@@ -287,12 +313,6 @@ code {
   justify-content: center;
 }
 
-.icon-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.38rem;
-}
-
 .hero-photo-wrap {
   text-align: center;
 }
@@ -306,62 +326,6 @@ code {
   border: 6px solid #ffffff;
   box-shadow: var(--shadow);
   background: var(--tag-bg);
-  font-size: 0;
-  color: transparent;
-}
-
-.highlight-banner {
-  margin-top: 2.5rem;
-  background: #ffffff;
-  border: 1px solid var(--border);
-  border-left: 5px solid var(--navy);
-  border-radius: var(--radius);
-  padding: 1.35rem 1.6rem;
-  box-shadow: var(--shadow);
-}
-
-.banner-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.38rem;
-  font-size: 0.76rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--accent);
-}
-
-.highlight-banner h2 {
-  font-size: 1.15rem;
-  color: var(--navy);
-  margin: 0.2rem 0 0.35rem;
-}
-
-.highlight-banner p {
-  color: var(--muted);
-  font-size: 0.95rem;
-}
-
-/* Icons & University Logos */
-.icon {
-  width: 16px;
-  height: 16px;
-  max-width: 16px;
-  max-height: 16px;
-  flex: 0 0 16px;
-  display: inline-block;
-  vertical-align: -2px;
-}
-
-.section-icon {
-  width: 22px;
-  height: 22px;
-  max-width: 22px;
-  max-height: 22px;
-  color: var(--accent);
-  display: inline-block;
-  vertical-align: -4px;
-  margin-right: 0.35rem;
 }
 
 /* Sections & Cards */
@@ -454,7 +418,7 @@ img.uni-logo {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.5rem;
-  align-items: baseline;
+  align-items: center;
 }
 
 .card h3 {
@@ -487,6 +451,29 @@ img.uni-logo {
   background: #ebf2fe;
   padding: 0.2rem 0.65rem;
   border-radius: 999px;
+}
+
+.repo-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--navy) 0%, var(--accent) 100%);
+  padding: 0.24rem 0.7rem;
+  border-radius: 999px;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.repo-chip:hover {
+  color: #ffffff;
+  text-decoration: none;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.32);
 }
 
 .tags {
@@ -533,7 +520,7 @@ img.uni-logo {
 }
 
 .project-card {
-  justify-content: space-between;
+  justify-content: flex-start;
   transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 
@@ -542,10 +529,20 @@ img.uni-logo {
   box-shadow: var(--shadow);
 }
 
-.card-link {
-  margin-top: 0.4rem;
-  font-weight: 600;
-  font-size: 0.92rem;
+.card-clickable {
+  cursor: pointer;
+  position: relative;
+}
+
+.card-title-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.card-clickable:hover .card-title-link,
+.card-clickable:focus-visible .card-title-link {
+  color: var(--accent);
+  text-decoration: underline;
 }
 
 /* Project Detail Pages */
@@ -560,21 +557,17 @@ img.uni-logo {
 
 .figures-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 1.25rem;
 }
 
-.figure-card {
-  background: #ffffff;
+.figure-large {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
   border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 0.75rem;
-}
-
-.figure-card figcaption {
-  margin-top: 0.5rem;
-  font-size: 0.84rem;
-  color: var(--muted);
+  cursor: zoom-in;
+  background: #ffffff;
 }
 
 .code-list {
@@ -593,6 +586,38 @@ img.uni-logo {
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 0.75rem 1rem;
+}
+
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 18, 28, 0.9);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.lightbox.open {
+  display: flex;
+}
+
+.lightbox img {
+  max-width: 95vw;
+  max-height: 90vh;
+  border-radius: 8px;
+}
+
+.lightbox-close {
+  position: fixed;
+  top: 1rem;
+  right: 1.5rem;
+  font-size: 2rem;
+  color: #ffffff;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
 }
 
 /* Contact & Footer */
@@ -645,9 +670,11 @@ img.uni-logo {
     text-align: center;
   }
 
+  .role-line,
   .bio-stack {
     margin-left: auto;
     margin-right: auto;
+    justify-content: center;
   }
 
   .pill-row,
@@ -678,56 +705,4 @@ img.uni-logo {
   .site-nav.open {
     display: flex;
   }
-}
-.code-badge {
-  background: var(--navy);
-  color: #ffffff;
-  text-decoration: none;
-}
-
-.code-badge:hover {
-  background: var(--accent);
-  color: #ffffff;
-  text-decoration: none;
-}
-/* Larger figures without captions + click zoom */
-.figures-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
-  gap: 1.25rem;
-}
-.figure-large {
-  width: 100%;
-  height: auto;
-  border-radius: 12px;
-  border: 1px solid var(--border, #dce4ee);
-  cursor: zoom-in;
-  background: #fff;
-}
-.code-badge {
-  background: var(--navy, #0f2537);
-  color: #fff;
-  text-decoration: none;
-}
-.lightbox {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(10, 18, 28, 0.9);
-  z-index: 9999;
-  align-items: center;
-  justify-content: center;
-  padding: 2rem;
-}
-.lightbox.open { display: flex; }
-.lightbox img { max-width: 95vw; max-height: 90vh; border-radius: 8px; }
-.lightbox-close {
-  position: fixed;
-  top: 1rem;
-  right: 1.5rem;
-  font-size: 2rem;
-  color: #fff;
-  background: transparent;
-  border: 0;
-  cursor: pointer;
 }
