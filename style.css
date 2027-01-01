@@ -690,3 +690,44 @@ img.uni-logo {
   color: #ffffff;
   text-decoration: none;
 }
+/* Larger figures without captions + click zoom */
+.figures-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 1.25rem;
+}
+.figure-large {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--border, #dce4ee);
+  cursor: zoom-in;
+  background: #fff;
+}
+.code-badge {
+  background: var(--navy, #0f2537);
+  color: #fff;
+  text-decoration: none;
+}
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 18, 28, 0.9);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+.lightbox.open { display: flex; }
+.lightbox img { max-width: 95vw; max-height: 90vh; border-radius: 8px; }
+.lightbox-close {
+  position: fixed;
+  top: 1rem;
+  right: 1.5rem;
+  font-size: 2rem;
+  color: #fff;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}

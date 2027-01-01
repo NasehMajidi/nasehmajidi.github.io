@@ -1,15 +1,15 @@
 (function () {
   "use strict";
 
-  const STAGES = [
-    { key: "phd", label: "PhD Projects" },
-    { key: "master", label: "Master Projects" },
-    { key: "bachelor", label: "Bachelor Projects" },
-    { key: "professional", label: "Professional Projects" }
+  const SECTIONS = [
+    { key: "professional", title: "Professional Projects" },
+    { key: "phd", title: "PhD Projects" },
+    { key: "master", title: "Master Projects" },
+    { key: "bachelor", title: "Bachelor Projects" }
   ];
 
-  function escapeHtml(value) {
-    return String(value ?? "")
+  function escapeHtml(v) {
+    return String(v ?? "")
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
@@ -24,7 +24,7 @@
       .slice(0, 4);
 
     const codeBadge = p.codeUrl
-      ? `<a href="${escapeHtml(p.codeUrl)}" target="_blank" rel="noopener noreferrer" class="badge code-badge">Code &nearr;</a>`
+      ? `<a href="${escapeHtml(p.codeUrl)}" target="_blank" rel="noopener noreferrer" class="badge code-badge">Code Repo &nearr;</a>`
       : "";
 
     return `
@@ -34,76 +34,39 @@
             <span class="badge">${escapeHtml(p.course || "Project")}</span>
             ${codeBadge}
           </div>
-          <h3 style="margin-top: 0.45rem;">${escapeHtml(p.title)}</h3>
+          <h3>${escapeHtml(p.title)}</h3>
           <p class="muted">${escapeHtml(p.description || "")}</p>
           <ul class="tags">
             ${keywords.map((k) => `<li>${escapeHtml(k)}</li>`).join("")}
           </ul>
         </div>
-        <a href="${escapeHtml(p.folder)}index.html" class="card-link">Open Project &rarr;</a>
+        <a href="${escapeHtml(p.folder)}index.html" class="card-link">Open Project Page &rarr;</a>
       </article>
     `;
   }
 
-  async function initProjectsPage() {
-    const container = document.getElementById("stageSections");
-    const filterBar = document.getElementById("stageFilterBar");
+  document.addEventListener("DOMContentLoaded", async () => {
+    const container = document.getElementById("projectsByStage");
     if (!container) return;
 
-    let projects = [];
-    try {
-      const res = await fetch("projects/manifest.json", { cache: "no-store" });
-      if (res.ok) {
-        const data = await res.json();
-        projects = Array.isArray(data.projects) ? data.projects : [];
-      }
-    } catch (err) {
-      console.warn("Failed to load manifest.json:", err);
-    }
+    const res = await fetch("projects/manifest.json", { cache: "no-store" });
+    const data = await res.json();
+    const projects = Array.isArray(data.projects) ? data.projects : [];
 
-    function draw(activeStage) {
-      container.innerHTML = "";
-      const stagesToRender =
-        activeStage === "all" ? STAGES : STAGES.filter((s) => s.key === activeStage);
-
-      stagesToRender.forEach((stage) => {
-        const items = projects.filter((p) => (p.stage || "master") === stage.key);
-        const section = document.createElement("section");
-        section.innerHTML = `
-          <h2 class="section-title" style="font-size: 1.25rem;">${escapeHtml(stage.label)}</h2>
+    container.innerHTML = SECTIONS.map((sec) => {
+      const items = projects.filter((p) => (p.stage || "master") === sec.key);
+      return `
+        <section>
+          <h2 class="section-title" style="font-size: 1.35rem;">${escapeHtml(sec.title)}</h2>
           ${
             items.length
               ? `<div class="grid-3">${items.map(renderCard).join("")}</div>`
-              : `<p class="muted">No projects in this category yet.</p>`
+              : `<p class="muted">No projects listed in this section yet.</p>`
           }
-        `;
-        container.appendChild(section);
-      });
-    }
+        </section>
+      `;
+    }).join("");
 
-    if (filterBar) {
-      filterBar.addEventListener("click", (e) => {
-        const btn = e.target.closest(".filter-btn");
-        if (!btn) return;
-        filterBar.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        draw(btn.dataset.stage || "all");
-      });
-    }
-
-    draw("all");
-  }
-
-  document.addEventListener("DOMContentLoaded", () => {
-    initProjectsPage();
-    const toggle = document.getElementById("navToggle");
-    const nav = document.getElementById("siteNav");
-    if (toggle && nav) {
-      toggle.addEventListener("click", () => {
-        const open = nav.classList.toggle("open");
-        toggle.setAttribute("aria-expanded", String(open));
-      });
-    }
     const yearEl = document.getElementById("year");
     if (yearEl) yearEl.textContent = String(new Date().getFullYear());
   });
