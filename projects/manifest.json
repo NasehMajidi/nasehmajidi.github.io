@@ -6,6 +6,8 @@
       "category": "compression",
       "course": "Data Compression",
       "keywords": "Information Theory; Huffman Coding; Lossless Compression",
+      "language": "Python",
+      "codeUrl": "https://github.com/NasehMajidi/Adaptive-Huffman/tree/42fe267a176b02ad93444ef5df0f8b894e98c803",
       "folder": "projects/Adaptive Huffman/",
       "description": "One-pass adaptive Huffman coding for dynamic symbol distributions without prior source probabilities."
     },
@@ -15,6 +17,8 @@
       "category": "signal",
       "course": "DSP II",
       "keywords": "Iterative algorithms; Delta modulation; Sigma-delta modulation; Analog to digital converter",
+      "language": "Mathcad",
+      "codeUrl": "",
       "folder": "projects/Delta Modulation/",
       "description": "Explores delta and sigma-delta modulation with iterative algorithms and Chebyshev acceleration."
     },
@@ -24,6 +28,8 @@
       "category": "signal",
       "course": "Adaptive Filters",
       "keywords": "Signal Processing; Denoising; Adaptive Filters; LMS Algorithms",
+      "language": "MATLAB",
+      "codeUrl": "https://github.com/NasehMajidi/EEG-Noise-Cancellation",
       "folder": "projects/EEG Noise Cancellation/",
       "description": "Removes electrical, ECG, and EOG noise from EEG recordings using adaptive filtering and simulations."
     },
@@ -33,8 +39,10 @@
       "category": "comms",
       "course": "Principles of Communication Systems",
       "keywords": "FM Receiver; SDR; Low-Pass Filter; Communication",
+      "language": "MATLAB",
+      "codeUrl": "https://github.com/NasehMajidi/FM-Receiver/tree/main",
       "folder": "projects/FM Receiver/",
-      "description": "Design and implementation of an FM receiver using RTL-SDR and low-pass filtering."
+      "description": "Design and implementation of an FM receiver using RTL-SDR and low-pass/band-pass filters in MATLAB."
     },
     {
       "id": "IMAT",
@@ -42,8 +50,21 @@
       "category": "signal",
       "course": "DSP II",
       "keywords": "IMAT; IMATI; OMP; Iterative method; Sparse Signal",
+      "language": "Mathcad",
+      "codeUrl": "",
       "folder": "projects/IMAT/",
-      "description": "Investigation of sparse signal reconstruction from compressive samples using IMAT, IMATI, and OMP."
+      "description": "Investigation of sparse signal reconstruction from incomplete or noisy data using IMAT, IMATI, and OMP."
+    },
+    {
+      "id": "Numerical Optimization Methods",
+      "title": "Numerical Optimization Methods",
+      "category": "ml-opt",
+      "course": "Numerical Optimization Methods",
+      "keywords": "Steepest Descent; Newton Method; BFGS; Quasi-Newton",
+      "language": "MATLAB",
+      "codeUrl": "https://github.com/NasehMajidi/Numerical-Optimization-Methods",
+      "folder": "projects/Numerical Optimization Methods/",
+      "description": "Evaluation of steepest descent, Newton's method with line search, and BFGS for boundary optimization."
     },
     {
       "id": "Spectrum Estimation",
@@ -51,8 +72,21 @@
       "category": "signal",
       "course": "Spectrum Estimation",
       "keywords": "FFT; Spectrum Estimation; Signal Processing; ARMA",
+      "language": "MATLAB",
+      "codeUrl": "https://github.com/NasehMajidi/Spectrum-Estimation",
       "folder": "projects/Spectrum Estimation/",
-      "description": "FFT-based and ARMA spectrum estimation experiments."
+      "description": "Spectrum estimation from a subset of signal samples using the ARMA approach in MATLAB, compared against the FFT."
+    },
+    {
+      "id": "Stock Market Predictor",
+      "title": "Stock Market Predictor Using Conv-GRU",
+      "category": "ml-opt",
+      "course": "Deep Learning",
+      "keywords": "Algorithmic Trading; Stock Data; Cryptocurrency; LSTM; GRU; CNN; Deep Learning",
+      "language": "Python",
+      "codeUrl": "https://github.com/NasehMajidi/Conv_GRU",
+      "folder": "projects/Stock Market Predictor/",
+      "description": "Combination of CNN and GRU architectures implemented in Python to predict stock market prices."
     },
     {
       "id": "Vector Qunatization",
@@ -60,8 +94,10 @@
       "category": "compression",
       "course": "Data Compression",
       "keywords": "Vector Quantization; Scalar Quantization; Lossy Compression; Linde-Buzo-Gray",
+      "language": "MATLAB / Python",
+      "codeUrl": "https://github.com/NasehMajidi/VectorQuantization",
       "folder": "projects/Vector Qunatization/",
-      "description": "Lossy compression comparison using vector and scalar quantization."
+      "description": "Lossy compression comparison using vector quantization implemented via K-means clustering."
     }
   ]
 }

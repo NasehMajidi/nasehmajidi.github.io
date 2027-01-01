@@ -17,25 +17,25 @@
   }
 
   async function loadProjectDetails() {
-    // 1. Fetch abstract.txt
     try {
       const absRes = await fetch("abstract.txt", { cache: "no-store" });
       const abstractEl = document.getElementById("projectAbstract");
       if (absRes.ok && abstractEl) {
         const text = await absRes.text();
         abstractEl.innerHTML = text.trim()
-          ? text.trim().replace(/\n/g, "<br>")
+          ? escapeHtml(text.trim()).replace(/\n/g, "<br>")
           : "No abstract added yet.";
       }
     } catch (err) {
       console.warn("Could not load abstract.txt:", err);
     }
 
-    // 2. Fetch manifest.json from root to populate header & breadcrumbs
     let projectMeta = {
       title: folderName,
       course: "Research Project",
-      keywords: ""
+      keywords: "",
+      language: "",
+      codeUrl: ""
     };
 
     try {
@@ -65,7 +65,11 @@
 
     if (titleEl) titleEl.textContent = projectMeta.title;
     if (crumbTitleEl) crumbTitleEl.textContent = projectMeta.title;
-    if (courseEl) courseEl.textContent = projectMeta.course;
+    if (courseEl) {
+      courseEl.textContent = projectMeta.language
+        ? `${projectMeta.course} • ${projectMeta.language}`
+        : projectMeta.course;
+    }
 
     if (keywordsEl) {
       keywordsEl.innerHTML = "";
@@ -80,7 +84,6 @@
       }
     }
 
-    // 3. Fetch files.json for Figures and Codes
     let fileManifest = { figures: [], codes: [] };
     try {
       const filesRes = await fetch("files.json", { cache: "no-store" });
@@ -91,12 +94,10 @@
       console.warn("Could not load files.json:", err);
     }
 
-    // 4. For loop to render figures/
     const figuresGrid = document.getElementById("figuresGrid");
     if (figuresGrid) {
       figuresGrid.innerHTML = "";
       const figs = Array.isArray(fileManifest.figures) ? fileManifest.figures : [];
-
       if (figs.length === 0) {
         figuresGrid.innerHTML = `<p class="muted">No figures listed in <code>files.json</code> yet.</p>`;
       } else {
@@ -120,29 +121,40 @@
       }
     }
 
-    // 5. For loop to render codes/
     const codesList = document.getElementById("codesList");
     if (codesList) {
       codesList.innerHTML = "";
+
+      if (projectMeta.codeUrl) {
+        const li = document.createElement("li");
+        li.className = "code-item";
+        li.innerHTML = `
+          <div>
+            <strong>GitHub Repository</strong>
+            <div class="muted" style="font-size: 0.82rem;">Language: ${escapeHtml(projectMeta.language || "N/A")}</div>
+          </div>
+          <a href="${escapeHtml(projectMeta.codeUrl)}" class="btn btn-primary" target="_blank" rel="noopener noreferrer">View Code &rarr;</a>
+        `;
+        codesList.appendChild(li);
+      }
+
       const scripts = Array.isArray(fileManifest.codes) ? fileManifest.codes : [];
+      for (let i = 0; i < scripts.length; i++) {
+        const scriptName = scripts[i];
+        const li = document.createElement("li");
+        li.className = "code-item";
+        li.innerHTML = `
+          <div>
+            <strong>${escapeHtml(scriptName)}</strong>
+            <div class="muted" style="font-size: 0.82rem;">Source code asset</div>
+          </div>
+          <a href="codes/${encodeURIComponent(scriptName)}" class="btn btn-secondary" download>Download Code</a>
+        `;
+        codesList.appendChild(li);
+      }
 
-      if (scripts.length === 0) {
-        codesList.innerHTML = `<li class="muted">No scripts listed in <code>files.json</code> yet.</li>`;
-      } else {
-        for (let i = 0; i < scripts.length; i++) {
-          const scriptName = scripts[i];
-          const li = document.createElement("li");
-          li.className = "code-item";
-
-          li.innerHTML = `
-            <div>
-              <strong>${escapeHtml(scriptName)}</strong>
-              <div class="muted" style="font-size: 0.82rem;">Source code asset</div>
-            </div>
-            <a href="codes/${encodeURIComponent(scriptName)}" class="btn btn-secondary" download>Download Code</a>
-          `;
-          codesList.appendChild(li);
-        }
+      if (!projectMeta.codeUrl && scripts.length === 0) {
+        codesList.innerHTML = `<li class="muted">No code links or scripts listed yet.</li>`;
       }
     }
   }

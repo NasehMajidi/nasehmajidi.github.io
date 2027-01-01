@@ -1,0 +1,1 @@
+In this project, a combination of CNN and GRU was implemented in order to predict stock market prices.
