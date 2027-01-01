@@ -9,6 +9,11 @@
       .replace(/"/g, "&quot;");
   }
 
+  function projectHref(folder) {
+    const clean = String(folder || "").replace(/^\/+|\/+$/g, "");
+    return clean ? `${clean}/index.html` : "projects.html";
+  }
+
   function renderProjectCard(p) {
     const keywords = String(p.keywords || "")
       .split(";")
@@ -33,7 +38,7 @@
             ${keywords.map((k) => `<li>${escapeHtml(k)}</li>`).join("")}
           </ul>
         </div>
-        <a href="${escapeHtml(p.folder)}index.html" class="card-link">Open Project Page &rarr;</a>
+        <a href="${escapeHtml(projectHref(p.folder))}" class="card-link">Open Project Page &rarr;</a>
       </article>
     `;
   }
@@ -65,12 +70,11 @@
       console.warn("Could not load projects/manifest.json:", err);
     }
 
+    const norm = (s) => String(s || "").trim().toLowerCase();
     const featuredProjects = featuredIds.length
       ? featuredIds
           .map((id) =>
-            allProjects.find(
-              (p) => String(p.id).toLowerCase() === String(id).toLowerCase()
-            )
+            allProjects.find((p) => norm(p.id) === norm(id) || norm(p.title) === norm(id))
           )
           .filter(Boolean)
       : allProjects.slice(0, 3);
@@ -81,7 +85,7 @@
       const visible =
         activeFilter === "all"
           ? featuredProjects
-          : featuredProjects.filter((p) => (p.category || "") === activeFilter);
+          : featuredProjects.filter((p) => norm(p.category) === norm(activeFilter));
 
       grid.innerHTML = visible.length
         ? visible.map(renderProjectCard).join("")

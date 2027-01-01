@@ -8,9 +8,9 @@ PROJECTS_DIR = REPO / "projects"
 
 # 1) Pick the exact 3 project IDs to show on index.html
 FEATURED_IDS = [
-    "EEG Noise Cancellation",
     "Stock Market Predictor",
-    "Adaptive Huffman",
+    "EEG Noise Cancellation",
+    "FM Receiver",
 ]
 
 # 2) Stage mapping for projects.html headings: professional | phd | master | bachelor

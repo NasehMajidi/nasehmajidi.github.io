@@ -16,6 +16,11 @@
       .replace(/"/g, "&quot;");
   }
 
+  function projectHref(folder) {
+    const clean = String(folder || "").replace(/^\/+|\/+$/g, "");
+    return clean ? `${clean}/index.html` : "projects.html";
+  }
+
   function renderCard(p) {
     const keywords = String(p.keywords || "")
       .split(";")
@@ -40,7 +45,7 @@
             ${keywords.map((k) => `<li>${escapeHtml(k)}</li>`).join("")}
           </ul>
         </div>
-        <a href="${escapeHtml(p.folder)}index.html" class="card-link">Open Project Page &rarr;</a>
+        <a href="${escapeHtml(projectHref(p.folder))}" class="card-link">Open Project Page &rarr;</a>
       </article>
     `;
   }

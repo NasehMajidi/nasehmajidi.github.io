@@ -8,9 +8,9 @@ TEMPLATE_DIR = PROJECTS_DIR / "project-template"
 
 # Choose the exact 3 project IDs to show on the homepage
 FEATURED_PROJECT_IDS = [
-    "EEG Noise Cancellation",
     "Stock Market Predictor",
-    "Adaptive Huffman",
+    "EEG Noise Cancellation",
+    "FM Receiver",
 ]
 
 # Stage mapping for projects.html: phd | master | bachelor | professional
