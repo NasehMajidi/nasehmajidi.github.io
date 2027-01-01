@@ -85,7 +85,10 @@
     return article;
   }
 
-  function renderProjects(projects, activeFilter) {
+  
+  const FEATURED_IDS = new Set(["EEG Noise Cancellation", "Stock Market Predictor", "Adaptive Huffman"]);
+
+function renderProjects(projects, activeFilter) {
     const grid = document.getElementById("projectsGrid");
     if (!grid) return;
 

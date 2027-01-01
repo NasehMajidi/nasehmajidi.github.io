@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Project | Naseh Majidi</title>
-  <meta name="description" content="Project overview, figures, and source code by Naseh Majidi.">
   <link rel="stylesheet" href="../../style.css">
 </head>
 <body>
@@ -23,60 +22,47 @@
         <a href="../../index.html#about">About</a>
         <a href="../../index.html#experience">Experience</a>
         <a href="../../index.html#education">Education</a>
-        <a href="../../index.html#skills">Skills</a>
-        <a href="../../index.html#projects" class="active">Projects</a>
         <a href="../../index.html#publications">Publications</a>
-        <a href="../../index.html#learning">Learning</a>
+        <a href="../../projects.html" class="active">Projects</a>
+        <a href="../../index.html#skills">Skills</a>
         <a href="../../index.html#contact">Contact</a>
-        <a href="../../assets/cv.pdf" class="nav-cv" download>CV</a>
+        <a href="../../assets/cv.pdf" class="nav-cv" download>
+          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm0 2 4 4h-4V4ZM8 13h8M8 17h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          CV
+        </a>
       </nav>
     </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <div class="container">
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="../../index.html">Home</a>
-          <span>/</span>
-          <a href="../../index.html#projects">Projects</a>
-          <span>/</span>
-          <span id="crumbTitle">Project</span>
-        </nav>
+  <main class="section">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span>/</span>
+        <a href="../../projects.html">Projects</a>
+        <span>/</span>
+        <span id="crumbTitle">Project</span>
+      </div>
 
-        <span class="eyebrow" id="projectCourse">Course / Topic</span>
-        <h1 id="projectTitle">Project Title</h1>
-        <ul class="tags" id="projectKeywords"></ul>
-
-        <div class="actions" style="margin-top: 1.25rem;">
-          <a href="../../index.html#projects" class="btn btn-secondary">&larr; Back to Projects</a>
+      <div class="card" style="margin-bottom: 1.5rem;">
+        <div class="card-top">
+          <h1 id="projectTitle" style="font-size: 1.8rem; color: var(--navy);">Project</h1>
+          <span class="badge" id="projectCourse">Course</span>
         </div>
+        <ul class="tags" id="projectKeywords"></ul>
+        <p id="projectAbstract" style="margin-top: 0.5rem; color: var(--muted);">Loading abstract...</p>
       </div>
-    </section>
 
-    <section class="section">
-      <div class="container stack">
-        <article class="card">
-          <h2>Abstract</h2>
-          <p id="projectAbstract" class="muted">Loading abstract from <code>abstract.txt</code>...</p>
-        </article>
-
-        <!-- Optional: Add extra custom HTML explanations/sections for a specific project here -->
-        <div id="extraNotes" class="stack"></div>
-
-        <article class="card">
-          <h2>Figures</h2>
-          <p class="muted">Automatically loaded from <code>figures/</code> via <code>files.json</code>.</p>
-          <div class="figures-grid" id="figuresGrid"></div>
-        </article>
-
-        <article class="card">
-          <h2>Codes &amp; Scripts</h2>
-          <p class="muted">Automatically loaded from <code>codes/</code> via <code>files.json</code>.</p>
-          <ul class="code-list" id="codesList"></ul>
-        </article>
+      <div class="card" style="margin-bottom: 1.5rem;">
+        <h2>Figures</h2>
+        <div class="figures-grid" id="figuresGrid"></div>
       </div>
-    </section>
+
+      <div class="card">
+        <h2>Codes &amp; Scripts</h2>
+        <ul class="code-list" id="codesList"></ul>
+      </div>
+    </div>
   </main>
 
   <footer class="site-footer">

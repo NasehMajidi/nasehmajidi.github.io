@@ -679,3 +679,14 @@ img.uni-logo {
     display: flex;
   }
 }
+.code-badge {
+  background: var(--navy);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.code-badge:hover {
+  background: var(--accent);
+  color: #ffffff;
+  text-decoration: none;
+}

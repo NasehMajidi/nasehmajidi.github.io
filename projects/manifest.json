@@ -9,7 +9,9 @@
       "language": "Python",
       "codeUrl": "https://github.com/NasehMajidi/Adaptive-Huffman/tree/42fe267a176b02ad93444ef5df0f8b894e98c803",
       "folder": "projects/Adaptive Huffman/",
-      "description": "One-pass adaptive Huffman coding for dynamic symbol distributions without prior source probabilities."
+      "description": "One-pass adaptive Huffman coding for dynamic symbol distributions without prior source probabilities.",
+      "stage": "master",
+      "featured": true
     },
     {
       "id": "Delta Modulation",
@@ -20,7 +22,9 @@
       "language": "Mathcad",
       "codeUrl": "",
       "folder": "projects/Delta Modulation/",
-      "description": "Explores delta and sigma-delta modulation with iterative algorithms and Chebyshev acceleration."
+      "description": "Explores delta and sigma-delta modulation with iterative algorithms and Chebyshev acceleration.",
+      "stage": "master",
+      "featured": false
     },
     {
       "id": "EEG Noise Cancellation",
@@ -31,7 +35,9 @@
       "language": "MATLAB",
       "codeUrl": "https://github.com/NasehMajidi/EEG-Noise-Cancellation",
       "folder": "projects/EEG Noise Cancellation/",
-      "description": "Removes electrical, ECG, and EOG noise from EEG recordings using adaptive filtering and simulations."
+      "description": "Removes electrical, ECG, and EOG noise from EEG recordings using adaptive filtering and simulations.",
+      "stage": "master",
+      "featured": true
     },
     {
       "id": "FM Receiver",
@@ -42,7 +48,9 @@
       "language": "MATLAB",
       "codeUrl": "https://github.com/NasehMajidi/FM-Receiver/tree/main",
       "folder": "projects/FM Receiver/",
-      "description": "Design and implementation of an FM receiver using RTL-SDR and low-pass/band-pass filters in MATLAB."
+      "description": "Design and implementation of an FM receiver using RTL-SDR and low-pass/band-pass filters in MATLAB.",
+      "stage": "bachelor",
+      "featured": false
     },
     {
       "id": "IMAT",
@@ -53,7 +61,9 @@
       "language": "Mathcad",
       "codeUrl": "",
       "folder": "projects/IMAT/",
-      "description": "Investigation of sparse signal reconstruction from incomplete or noisy data using IMAT, IMATI, and OMP."
+      "description": "Investigation of sparse signal reconstruction from incomplete or noisy data using IMAT, IMATI, and OMP.",
+      "stage": "master",
+      "featured": false
     },
     {
       "id": "Numerical Optimization Methods",
@@ -64,7 +74,9 @@
       "language": "MATLAB",
       "codeUrl": "https://github.com/NasehMajidi/Numerical-Optimization-Methods",
       "folder": "projects/Numerical Optimization Methods/",
-      "description": "Evaluation of steepest descent, Newton's method with line search, and BFGS for boundary optimization."
+      "description": "Evaluation of steepest descent, Newton's method with line search, and BFGS for boundary optimization.",
+      "stage": "master",
+      "featured": false
     },
     {
       "id": "Spectrum Estimation",
@@ -75,7 +87,9 @@
       "language": "MATLAB",
       "codeUrl": "https://github.com/NasehMajidi/Spectrum-Estimation",
       "folder": "projects/Spectrum Estimation/",
-      "description": "Spectrum estimation from a subset of signal samples using the ARMA approach in MATLAB, compared against the FFT."
+      "description": "Spectrum estimation from a subset of signal samples using the ARMA approach in MATLAB, compared against the FFT.",
+      "stage": "master",
+      "featured": false
     },
     {
       "id": "Stock Market Predictor",
@@ -86,7 +100,9 @@
       "language": "Python",
       "codeUrl": "https://github.com/NasehMajidi/Conv_GRU",
       "folder": "projects/Stock Market Predictor/",
-      "description": "Combination of CNN and GRU architectures implemented in Python to predict stock market prices."
+      "description": "Combination of CNN and GRU architectures implemented in Python to predict stock market prices.",
+      "stage": "professional",
+      "featured": true
     },
     {
       "id": "Vector Qunatization",
@@ -97,7 +113,9 @@
       "language": "MATLAB / Python",
       "codeUrl": "https://github.com/NasehMajidi/VectorQuantization",
       "folder": "projects/Vector Qunatization/",
-      "description": "Lossy compression comparison using vector quantization implemented via K-means clustering."
+      "description": "Lossy compression comparison using vector quantization implemented via K-means clustering.",
+      "stage": "master",
+      "featured": false
     }
   ]
 }
