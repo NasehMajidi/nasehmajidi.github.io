@@ -22,15 +22,15 @@
       .slice(0, 4);
 
     const href = escapeHtml(projectHref(p.folder));
-    const codeBadge = p.codeUrl
-      ? `<a href="${escapeHtml(p.codeUrl)}" target="_blank" rel="noopener noreferrer" class="repo-chip" title="Open source repository">&lt;/&gt; Repo &nearr;</a>`
+    const repoBadge = p.codeUrl
+      ? `<a href="${escapeHtml(p.codeUrl)}" target="_blank" rel="noopener noreferrer" class="repo-chip" title="Open source repository">Repo &nearr;</a>`
       : "";
 
     return `
       <article class="card project-card card-clickable" data-href="${href}" tabindex="0" role="link" aria-label="${escapeHtml(p.title)}">
         <div class="card-top">
           <span class="badge">${escapeHtml(p.course || "Project")}</span>
-          ${codeBadge}
+          ${repoBadge}
         </div>
         <h3><a href="${href}" class="card-title-link">${escapeHtml(p.title)}</a></h3>
         <p class="muted">${escapeHtml(p.description || "")}</p>
